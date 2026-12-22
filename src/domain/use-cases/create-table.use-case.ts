@@ -13,7 +13,7 @@ export class CreateTable implements CreateTableUseCase {
   execute({ base, limit = 10 }: CreateTableOptions): string {
     let outputMessage = '';
     for (let i = 1; i <= limit; i++) {
-      outputMessage = outputMessage + `${base} x ${i} = ${base * i}\n`;
+      outputMessage = outputMessage + `${base} x ${i} = ${base * i}${i < limit ? '\n' : ''}`;
     }
 
     return outputMessage;
